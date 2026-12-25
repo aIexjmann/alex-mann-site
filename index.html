@@ -264,8 +264,20 @@
   .toggle:active .icon{ transform:scale(.94); }
   .toggle .icon svg{ width:15px; height:15px; display:block; }
   .toggle .icon svg.bolt{ width:13px; height:13px; }
-  .toggle:hover .icon, .toggle[aria-expanded="true"] .icon{
+  /* Blue marks the open section: tapping (or clicking) a toggle turns
+     its icon blue for as long as that panel is up, and closing the
+     panel — same toggle again, another section, or a tap outside —
+     turns it back to white, since the blue is keyed to aria-expanded
+     rather than to focus or a sticky touch hover. Hover previews the
+     same blue on hover-capable pointers; guarded so a tap on touch
+     screens can't leave a closed section's icon stuck blue. */
+  .toggle[aria-expanded="true"] .icon{
     background:var(--blue); border-color:var(--blue); color:#fff;
+  }
+  @media (hover:hover){
+    .toggle:hover .icon{
+      background:var(--blue); border-color:var(--blue); color:#fff;
+    }
   }
   .toggle:focus-visible, .close:focus-visible, a:focus-visible{
     outline:2px solid var(--blue); outline-offset:3px;
@@ -375,6 +387,14 @@
     filter:drop-shadow(0 0 2px rgba(255,255,255,.95))
            drop-shadow(0 0 11px rgba(255,255,255,.42));
   }
+  /* Additional Clients (Commercials): exactly the Previously
+     treatment — same 12.5px type, no shrinking to fit. The brand
+     list is longer, so where the panel is too narrow for one line
+     it wraps to a second line instead. */
+  .previously.others p{
+    white-space:normal;
+    text-wrap:pretty;
+  }
 
   .spot{
     display:grid; grid-template-columns:1fr auto; column-gap:14px;
@@ -478,6 +498,8 @@
     .bio p + p{ margin-top:12px; }
     .bio .bio-email{ margin-top:18px; }
     .credit h3{ font-size:16.5px; }
+    /* Additional Clients inherits this same size — it wraps to a
+       second line on phones rather than shrinking below Previously. */
     .previously p{ font-size:min(11px,2.75vw); letter-spacing:.02em; }
     .spot .brand{ font-size:16.5px; }
     .modal-head{ padding:12px 16px 30px; }
@@ -552,6 +574,10 @@
      data-video="d9RO9FsPxDc" data-brand="Michaels" data-spot="&ldquo;Make America Make Again&rdquo;" aria-haspopup="dialog">
     <span class="brand">Michaels</span><span class="title">&ldquo;Make America Make Again&rdquo;</span><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l8-4.5z" fill="currentColor"/></svg></span>
   </button>
+  <div class="previously others">
+    <h4>Additional Clients</h4>
+    <p><span class="prev-name">Netflix</span>, <span class="prev-name">TikTok</span>, <span class="prev-name">Amazon</span>, <span class="prev-name">Walmart</span>, <span class="prev-name">Honda</span>, <span class="prev-name">Snapchat</span>, <span class="prev-name">SoFi</span></p>
+  </div>
 </section>
 
 <!-- Bio -->
