@@ -308,8 +308,12 @@
       0 24px 60px rgba(0,0,0,.48);
     opacity:0; transform:translateY(18px); pointer-events:none;
     transition:opacity .35s ease, transform .35s ease;
-    scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.28) transparent;
+    /* No visible scrollbar on any menu — the panels still scroll by
+       touch, wheel, or keyboard when content runs long, but the glass
+       stays clean with nothing drawn down its edge. */
+    scrollbar-width:none; -ms-overflow-style:none;
   }
+  .panel::-webkit-scrollbar{ display:none; width:0; height:0; }
   /* Without backdrop blur the glass would be too transparent over the
      photo, so fall back to a deeper tint. */
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -331,7 +335,16 @@
   .bio p{ font-size:18px; line-height:1.52; letter-spacing:-.01em; color:#e8e8e8; text-wrap:pretty; }
   .bio p + p{ margin-top:14px; }
   .bio strong{ color:#fff; font-weight:700; }
-  .bio .bio-email{ margin-top:24px; text-align:center; }
+  /* Space Oddity links out, but stays white like the rest of the bio —
+     the underline alone marks it as a hyperlink. */
+  .bio .bio-link{
+    color:#fff; text-decoration:underline;
+    text-underline-offset:3px; text-decoration-thickness:1px;
+  }
+  .bio .bio-link:hover, .bio .bio-link:focus-visible{
+    color:#fff; text-decoration:underline; text-underline-offset:3px;
+  }
+  .bio .bio-email{ margin-top:14px; text-align:center; }
   .bio-email a{
     display:inline-flex; align-items:center; justify-content:center;
     color:#fff; text-decoration:none;
@@ -496,7 +509,7 @@
        email icon fit the panel without scrolling. */
     .bio p{ font-size:16.5px; line-height:1.5; }
     .bio p + p{ margin-top:12px; }
-    .bio .bio-email{ margin-top:18px; }
+    .bio .bio-email{ margin-top:10px; }
     .credit h3{ font-size:16.5px; }
     /* Additional Clients inherits this same size — it wraps to a
        second line on phones rather than shrinking below Previously. */
@@ -584,7 +597,7 @@
 <section class="panel center bio" id="panel-bio" aria-label="Bio" aria-hidden="true" inert>
   <p><strong>ALEX MANN</strong> is a writer, director, and producer.</p>
   <p>He&rsquo;s currently writing feature films for <strong>Amazon MGM Studios</strong>, Ridley Scott&rsquo;s <strong>Scott Free</strong>, Shawn Levy&rsquo;s <strong>21 Laps</strong>, and Sylvester Stallone&rsquo;s <strong>Balboa Productions</strong>.</p>
-  <p>He is the founder and CEO of <strong>Space Oddity</strong>, a next-gen content studio backed by <strong>Snap Inc.</strong></p>
+  <p>He is the founder and CEO of <strong><a class="bio-link" href="https://spaceoddity.xyz" target="_blank" rel="noopener">Space Oddity</a></strong>, a next-gen content studio backed by <strong>Snap Inc.</strong></p>
   <p>Mann&rsquo;s short films have accumulated over a billion views and been featured by <strong>CNN</strong>, <strong>The Los Angeles Times</strong> and <strong>New York Magazine</strong>.</p>
   <p>He&rsquo;s a sought-after commercial director for brands including <strong>Netflix</strong>, <strong>TikTok</strong>, <strong>Amazon</strong>, and <strong>Verizon</strong>.</p>
   <p>Outside of filmmaking, Mann is a contributing writer for <strong>VICE</strong> and <strong>The New Yorker</strong>.</p>
