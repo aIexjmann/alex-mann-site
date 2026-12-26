@@ -73,7 +73,7 @@
 <title>Alex Mann</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Archivo:wght@400;500;600;800&family=Archivo+Black&family=Bebas+Neue&family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@1,700&family=Monoton&family=Pirata+One&family=Playfair+Display:ital,wght@1,900&family=Space+Mono:wght@700&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root{
@@ -161,7 +161,11 @@
   .role .dot{ color:var(--blue); }
   .name{
     position:absolute; top:44%; left:0; right:0; z-index:2;
-    display:flex; justify-content:space-between; align-items:baseline;
+    /* flex-start, not baseline: baseline alignment would let the
+       strobing word's changing font metrics shift the other word
+       up and down. Both words share one font and height at rest,
+       so their tops already line up. */
+    display:flex; justify-content:space-between; align-items:flex-start;
     /* Padding is figured in ink, not boxes: the lockup's ink spans
        9.497em centered on 50vw, so each visible margin is
        50vw − 4.7485em. The A starts almost at its box edge (.008em
@@ -178,14 +182,225 @@
     transition:opacity .45s ease;
     -webkit-user-select:none; user-select:none;
   }
-  .name .word{ display:flex; transition:filter .4s ease; }
+  /* Each word's layout box is frozen at its resting size (widths
+     below, height = the .82 line-height): during the strobe the
+     typeface, weight, and letter-spacing cycle, which would
+     otherwise resize the box every frame and shove the other
+     word around — sideways where the pair is centered on phones,
+     vertically through baseline alignment. min-width:0 stops a
+     wider strobe face's min-content from forcing the box open,
+     and the letters (flex:none below) overflow the box visually
+     instead of shrinking. The strobing word still moves within
+     its own footprint; the resting word never moves at all. */
+  .name .word{
+    display:flex; align-items:flex-start; position:relative;
+    flex:none; min-width:0; height:.82em;
+    transition:filter .4s ease, color .15s ease;
+  }
+  /* A slightly larger hit area than the glyphs: during the strobe
+     below the word cycles through narrower typefaces, and without
+     this the pointer could fall off the shrunken word mid-flash,
+     stopping and restarting the effect at its edges. The inset
+     stays inside the X–M gap on phones, so the two words' areas
+     never overlap and each still strobes only on its own hover. */
+  .name .word::after{ content:""; position:absolute; inset:-.16em -.1em; }
   /* The whole word lights as one: hovering ALEX glows all of ALEX,
      hovering MANN glows all of MANN — drop-shadow follows the word's
      combined silhouette, so the light hugs every letter's seam at the
-     same strength instead of travelling letter to letter. */
+     same strength instead of travelling letter to letter. This white
+     glow is also the reduced-motion fallback for the strobe below. */
   .name .word:hover{
     filter:drop-shadow(0 0 3px rgba(255,255,255,.95))
            drop-shadow(0 0 22px rgba(255,255,255,.45));
+  }
+  /* Gaspar Noé strobe, on hover (Dec 25, 2026): Alex asked for the
+     strobe he had earlier cut to come back as a hover effect, then
+     refined it the same day: each word strobes on its own —
+     hovering ALEX flashes only ALEX while MANN stays plain white,
+     and vice versa — each word at its own rate, and moving off
+     stops it cold, back to plain white. Only the words themselves
+     start it, not the empty space between or around them;
+     press-and-hold does the same on touch screens, where there is
+     no hover. It stays off while a panel is open, when the name
+     has receded behind the glass. Previewed in the space, then
+     implemented live Dec 25, 2026 at Alex's "Implement".
+     Later that night Alex asked for more color variety and font
+     variety, so each word now hard-cuts through sixteen color
+     frames — a wider saturated palette with white flashes and one
+     blackout frame, in a different order per word — while the
+     typeface cycles through twelve faces (grotesque, serif
+     display, condensed, engraved roman caps, mono, script, tall
+     outline, heavy slab, elegant italic serif, blackletter,
+     black grotesque, neon inline — Enter the Void credits-style;
+     widened from eight the same night at Alex's "Make it 12
+     each"). The font cycle runs longer than the color cycle so
+     each face still holds long enough to register: ALEX colors
+     on 1.2s (75ms each) with faces on 1.8s (150ms each); MANN
+     colors on .8s (50ms) with faces on 1.2s (100ms) starting
+     mid-cycle, so the words never share a rhythm. Per-face scale/tilt compensates for each face's
+     natural width and height, keeping the word roughly in its
+     resting footprint instead of collapsing when a condensed face
+     lands; the fallback stacks keep the variety even before the
+     webfonts arrive. Alex then flagged that the resting word
+     moved while the other strobed — the font swaps resized the
+     strobing word's box, shifting its partner — so each word's
+     layout box is now frozen at its resting size (see .name
+     .word above) and only the glyphs inside it change. */
+  @keyframes strobe-alex{
+    0%{ color:#ff0033; } 6.25%{ color:#fff; } 12.5%{ color:#0090ff; }
+    18.75%{ color:#ffe600; } 25%{ color:#ff00e5; } 31.25%{ color:#00ff85; }
+    37.5%{ color:#000; } 43.75%{ color:#ff6a00; } 50%{ color:#00e5ff; }
+    56.25%{ color:#7a00ff; } 62.5%{ color:#fff; } 68.75%{ color:#ff2e88; }
+    75%{ color:#b6ff00; } 81.25%{ color:#00ffc8; } 87.5%{ color:#ff9100; }
+    93.75%{ color:#d500f9; } 100%{ color:#ff0033; }
+  }
+  @keyframes strobe-mann{
+    0%{ color:#00e5ff; } 6.25%{ color:#ff00e5; } 12.5%{ color:#b6ff00; }
+    18.75%{ color:#fff; } 25%{ color:#ff6a00; } 31.25%{ color:#7a00ff; }
+    37.5%{ color:#00ff85; } 43.75%{ color:#ff0033; } 50%{ color:#000; }
+    56.25%{ color:#ffe600; } 62.5%{ color:#0090ff; } 68.75%{ color:#ff2e88; }
+    75%{ color:#fff; } 81.25%{ color:#00ffc8; } 87.5%{ color:#d500f9; }
+    93.75%{ color:#ff9100; } 100%{ color:#00e5ff; }
+  }
+  /* Every frame names every property: a property missing from a
+     frame would interpolate across the frames that do name it
+     instead of hard-cutting with the rest. --sx carries each
+     word's width-equalization scale (below), so the per-face
+     compensation multiplies it rather than replacing it. */
+  @keyframes strobe-font{
+    0%,100%{
+      font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+      font-weight:800; font-style:normal; letter-spacing:0;
+      transform:scaleX(var(--sx)) scaleY(1);
+      -webkit-text-fill-color:currentColor;
+      -webkit-text-stroke:0px currentColor;
+    }
+    8.333%{
+      font-family:"Playfair Display",Didot,"Bodoni MT",Georgia,serif;
+      font-weight:900; font-style:italic; letter-spacing:-.01em;
+      transform:scaleX(calc(var(--sx) * .94)) scaleY(1.02) rotate(-1deg);
+      -webkit-text-fill-color:currentColor;
+      -webkit-text-stroke:0px currentColor;
+    }
+    16.666%{
+      font-family:"Anton","Arial Narrow Bold","Helvetica Neue Condensed Bold",Impact,sans-serif;
+      font-weight:400; font-style:normal; letter-spacing:.02em;
+      transform:scaleX(calc(var(--sx) * 1.14)) scaleY(1.06);
+      -webkit-text-fill-color:currentColor;
+      -webkit-text-stroke:0px currentColor;
+    }
+    25%{
+      font-family:"Cinzel","Times New Roman",Times,serif;
+      font-weight:700; font-style:normal; letter-spacing:.01em;
+      transform:scaleX(calc(var(--sx) * .92)) scaleY(1.05);
+      -webkit-text-fill-color:currentColor;
+      -webkit-text-stroke:0px currentColor;
+    }
+    33.333%{
+      font-family:"Space Mono","Courier New",Courier,monospace;
+      font-weight:700; font-style:normal; letter-spacing:-.02em;
+      transform:scaleX(calc(var(--sx) * 1.06)) scaleY(.94);
+      -webkit-text-fill-color:currentColor;
+      -webkit-text-stroke:0px currentColor;
+    }
+    41.666%{
+      font-family:"Yellowtail","Brush Script MT","Segoe Script",cursive;
+      font-weight:400; font-style:normal; letter-spacing:0;
+      /* Sized down (Dec 25, 2026): Alex flagged one or two faces
+         bleeding onto his face. Measured against the resting
+         Archivo ink, Yellowtail was the tall offender — MANN's
+         script swashes ran ~43% taller than the resting cap
+         height and overhung the word's box. The old 1.02/1.15
+         compensation is now .94/.92, putting ALEX's height right
+         at resting and MANN's close, ink a touch narrower than
+         resting instead of overhanging toward the face. The
+         reduction rides the transform, not font-size, so the
+         frozen layout box (sized in em) never resizes and the
+         resting word still cannot move. */
+      transform:scaleX(calc(var(--sx) * .94)) scaleY(.92) rotate(-2deg);
+      -webkit-text-fill-color:currentColor;
+      -webkit-text-stroke:0px currentColor;
+    }
+    50%{
+      font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+      font-weight:400; font-style:normal; letter-spacing:.03em;
+      transform:scaleX(calc(var(--sx) * 1.18)) scaleY(1.14);
+      /* The one outline frame: transparent fill, the flashing
+         color carried by the stroke and the glow. */
+      -webkit-text-fill-color:transparent;
+      -webkit-text-stroke:.028em currentColor;
+    }
+    58.333%{
+      font-family:"Alfa Slab One",Rockwell,"Courier New",serif;
+      font-weight:400; font-style:normal; letter-spacing:-.01em;
+      transform:scaleX(calc(var(--sx) * .9)) scaleY(.98);
+      -webkit-text-fill-color:currentColor;
+      -webkit-text-stroke:0px currentColor;
+    }
+    66.666%{
+      font-family:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+      font-weight:700; font-style:italic; letter-spacing:.01em;
+      transform:scaleX(calc(var(--sx) * 1.04)) scaleY(1.18) skewX(-4deg);
+      -webkit-text-fill-color:currentColor;
+      -webkit-text-stroke:0px currentColor;
+    }
+    75%{
+      font-family:"Pirata One","Old English Text MT","UnifrakturMaguntia",serif;
+      font-weight:400; font-style:normal; letter-spacing:.01em;
+      transform:scaleX(calc(var(--sx) * 1.05)) scaleY(1.12);
+      -webkit-text-fill-color:currentColor;
+      -webkit-text-stroke:0px currentColor;
+    }
+    83.333%{
+      font-family:"Archivo Black","Arial Black","Archivo",sans-serif;
+      font-weight:400; font-style:normal; letter-spacing:-.02em;
+      transform:scaleX(calc(var(--sx) * .93)) scaleY(.98) rotate(.6deg);
+      -webkit-text-fill-color:currentColor;
+      -webkit-text-stroke:0px currentColor;
+    }
+    91.666%{
+      font-family:"Monoton",Impact,"Arial Narrow Bold",sans-serif;
+      font-weight:400; font-style:normal; letter-spacing:0;
+      /* Sized down (Dec 25, 2026), same flag as Yellowtail above:
+         Monoton was the wide offender — measured ink ran ~21%
+         (ALEX) to ~25% (MANN) wider than the resting word, so it
+         grew inward across the gap onto Alex's face. The old
+         1.08/1.05 compensation (plus .02em tracking) is now
+         .87/.85 with no tracking: ink lands just inside the
+         resting width and height matches the resting cap height,
+         via transform so the frozen box never resizes. */
+      transform:scaleX(calc(var(--sx) * .87)) scaleY(.85);
+      -webkit-text-fill-color:currentColor;
+      -webkit-text-stroke:0px currentColor;
+    }
+  }
+  @media (hover:hover){
+    body:not(.panel-open) .name .word:hover{
+      filter:drop-shadow(0 0 3px currentColor)
+             drop-shadow(0 0 26px currentColor);
+    }
+    body:not(.panel-open) .name .word:first-child:hover{
+      animation:strobe-alex 1.2s steps(1,end) infinite,
+                strobe-font 1.8s steps(1,end) infinite;
+    }
+    body:not(.panel-open) .name .word:last-child:hover{
+      animation:strobe-mann .8s steps(1,end) infinite,
+                strobe-font 1.2s steps(1,end) infinite;
+      animation-delay:0s,-.6s;
+    }
+  }
+  body:not(.panel-open) .name .word:active{
+    filter:drop-shadow(0 0 3px currentColor)
+           drop-shadow(0 0 26px currentColor);
+  }
+  body:not(.panel-open) .name .word:first-child:active{
+    animation:strobe-alex 1.2s steps(1,end) infinite,
+              strobe-font 1.8s steps(1,end) infinite;
+  }
+  body:not(.panel-open) .name .word:last-child:active{
+    animation:strobe-mann .8s steps(1,end) infinite,
+              strobe-font 1.2s steps(1,end) infinite;
+    animation-delay:0s,-.6s;
   }
   /* Width equalization: ALEX stretched 3.8%, MANN squeezed 3.7% — the
      geometric split, so neither word absorbs the whole difference.
@@ -193,9 +408,16 @@
      put them; only the inner edges move, meeting at a centered gap.
      At this size the stem-weight shift is under 2px and reads as
      optical matching, not distortion. */
-  .name .word:first-child{ transform:scaleX(1.038); transform-origin:left center; }
-  .name .word:last-child{ transform:scaleX(.963); transform-origin:right center; }
-  .name .letter{ display:inline-block; }
+  /* The widths are the resting Archivo 800 box widths — glyph
+     advances plus the letter margins below (ALEX 2.929em, MANN
+     3.294em) — so the frozen boxes sit exactly where the words
+     always sat. Content anchors to the outer edge (ALEX left,
+     MANN right, matching the transform origins), so a wider or
+     narrower strobe face grows inward from the margin and the
+     outer edges, gap, and other word stay put. */
+  .name .word:first-child{ --sx:1.038; width:2.929em; transform:scaleX(var(--sx)); transform-origin:left center; }
+  .name .word:last-child{ --sx:.963; width:3.294em; justify-content:flex-end; transform:scaleX(var(--sx)); transform-origin:right center; }
+  .name .letter{ display:inline-block; flex:none; }
   /* Optical kerning, pair by pair. Archivo's sidebearings differ a lot by
      letter (N carries wide bearings, A and X almost none), so identical
      tracking still leaves uneven white space — N–N gapes while M–A pinches.
@@ -541,6 +763,9 @@
   }
   @media (prefers-reduced-motion:reduce){
     *{ transition:none !important; }
+    /* No strobe for reduced-motion viewers — hover keeps the
+       steady white glow instead. */
+    .name .word{ animation:none !important; }
   }
 </style>
 </head>
@@ -789,6 +1014,27 @@
     syncBody();
     if (openPair) openPair.btn.focus();
   });
+
+  /* The strobe's typefaces are only used on hover, so the browser
+     would otherwise fetch each one mid-flash on the first hover
+     and show fallback faces until they land. Warm them shortly
+     after load instead; the CSS fallback stacks cover the gap. */
+  setTimeout(function(){
+    if (!document.fonts || !document.fonts.load) return;
+    [
+      'italic 900 100px "Playfair Display"',
+      '100px "Anton"',
+      '700 100px "Space Mono"',
+      '100px "Yellowtail"',
+      '100px "Bebas Neue"',
+      '100px "Archivo Black"',
+      'italic 700 100px "Cormorant Garamond"',
+      '700 100px "Cinzel"',
+      '100px "Alfa Slab One"',
+      '100px "Pirata One"',
+      '100px "Monoton"'
+    ].forEach(function(face){ document.fonts.load(face).catch(function(){}); });
+  }, 1200);
 </script>
 </body>
 </html>
