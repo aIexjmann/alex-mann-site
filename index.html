@@ -402,6 +402,16 @@
               strobe-font 1.2s steps(1,end) infinite;
     animation-delay:0s,-.6s;
   }
+  body:not(.panel-open) .name .word.tap-strobe{
+    filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 26px currentColor);
+  }
+  body:not(.panel-open) .name .word:first-child.tap-strobe{
+    animation:strobe-alex 1.2s steps(1,end) infinite, strobe-font 1.8s steps(1,end) infinite;
+  }
+  body:not(.panel-open) .name .word:last-child.tap-strobe{
+    animation:strobe-mann .8s steps(1,end) infinite, strobe-font 1.2s steps(1,end) infinite;
+    animation-delay:0s,-.6s;
+  }
   /* Width equalization: ALEX stretched 3.8%, MANN squeezed 3.7% — the
      geometric split, so neither word absorbs the whole difference.
      Origins on the outer edges keep the ink margins where the padding
@@ -908,6 +918,18 @@
       setOpen(pair, willOpen);
       syncBody();
       if (willOpen) pair.panel.scrollTop = 0;
+    });
+  });
+  /* Single tap strobes that word ~2s (Dec 27, 2026); long hold suppresses. */
+  document.querySelectorAll('.name .word').forEach(function(word){
+    var downAt=0, timer=null;
+    word.addEventListener('pointerdown', function(){ downAt=Date.now(); });
+    word.addEventListener('click', function(){
+      if (Date.now()-downAt>500) return;
+      word.classList.remove('tap-strobe'); void word.offsetWidth;
+      word.classList.add('tap-strobe');
+      clearTimeout(timer);
+      timer=setTimeout(function(){ word.classList.remove('tap-strobe'); },2000);
     });
   });
   /* Click anywhere outside an open panel (and outside the bottom bar)
