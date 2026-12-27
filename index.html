@@ -788,7 +788,7 @@
 </div>
 
 <p class="role">Writer <span class="dot">·</span> Director</p>
-<h1 class="name" aria-label="Alex Mann"><span class="word" aria-hidden="true"><span class="letter">A</span><span class="letter">L</span><span class="letter">E</span><span class="letter">X</span></span><span class="word" aria-hidden="true"><span class="letter">M</span><span class="letter">A</span><span class="letter">N</span><span class="letter">N</span></span></h1>
+<h1 class="name" aria-label="Alex Mann"><span class="word glow-settle" aria-hidden="true"><span class="letter">A</span><span class="letter">L</span><span class="letter">E</span><span class="letter">X</span></span><span class="word glow-settle" aria-hidden="true"><span class="letter">M</span><span class="letter">A</span><span class="letter">N</span><span class="letter">N</span></span></h1>
 
 <!-- Feature films -->
 <section class="panel left" id="panel-films" aria-label="Feature films" aria-hidden="true" inert>
@@ -927,6 +927,9 @@
     word.addEventListener('pointerdown', function(){
       downAt=Date.now();
       document.querySelectorAll('.name .word').forEach(function(w){ w.classList.remove('glow-settle'); });
+    });
+    word.addEventListener('mouseleave', function(){
+      document.querySelectorAll('.name .word').forEach(function(w){ w.classList.add('glow-settle'); });
     });
     word.addEventListener('pointerup', function(){
       if (Date.now()-downAt>500) document.querySelectorAll('.name .word').forEach(function(w){ w.classList.add('glow-settle'); });
