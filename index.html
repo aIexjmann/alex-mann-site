@@ -402,9 +402,11 @@
               strobe-font 1.2s steps(1,end) infinite;
     animation-delay:0s,-.6s;
   }
-  body:not(.panel-open) .name .word.tap-strobe,
-  body:not(.panel-open) .name .word.glow-settle{
+  body:not(.panel-open) .name .word.tap-strobe{
     filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 26px currentColor);
+  }
+  body:not(.panel-open) .name .word.glow-settle{
+    text-shadow:0 0 3px currentColor, 0 0 26px currentColor;
   }
   body:not(.panel-open) .name .word:first-child.tap-strobe{
     animation:strobe-alex 1.2s steps(1,end) infinite, strobe-font 1.8s steps(1,end) infinite;
