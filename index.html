@@ -402,7 +402,8 @@
               strobe-font 1.2s steps(1,end) infinite;
     animation-delay:0s,-.6s;
   }
-  body:not(.panel-open) .name .word.tap-strobe{
+  body:not(.panel-open) .name .word.tap-strobe,
+  body:not(.panel-open) .name .word.glow-settle{
     filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 26px currentColor);
   }
   body:not(.panel-open) .name .word:first-child.tap-strobe{
@@ -929,7 +930,10 @@
       word.classList.remove('tap-strobe'); void word.offsetWidth;
       word.classList.add('tap-strobe');
       clearTimeout(timer);
-      timer=setTimeout(function(){ word.classList.remove('tap-strobe'); },2000);
+      timer=setTimeout(function(){
+        word.classList.remove('tap-strobe');
+        document.querySelectorAll('.name .word').forEach(function(w){ w.classList.add('glow-settle'); });
+      },2000);
     });
   });
   /* Click anywhere outside an open panel (and outside the bottom bar)
