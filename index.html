@@ -924,10 +924,7 @@
   /* Single tap strobes that word ~2s (Dec 27, 2026); long hold suppresses. */
   document.querySelectorAll('.name .word').forEach(function(word){
     var downAt=0, timer=null;
-    word.addEventListener('pointerdown', function(){
-      downAt=Date.now();
-      document.querySelectorAll('.name .word').forEach(function(w){ w.classList.remove('glow-settle'); });
-    });
+    word.addEventListener('pointerdown', function(){ downAt=Date.now(); });
     word.addEventListener('mouseleave', function(){
       document.querySelectorAll('.name .word').forEach(function(w){ w.classList.add('glow-settle'); });
     });
