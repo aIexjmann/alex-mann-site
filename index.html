@@ -204,15 +204,6 @@
      stays inside the X–M gap on phones, so the two words' areas
      never overlap and each still strobes only on its own hover. */
   .name .word::after{ content:""; position:absolute; inset:-.16em -.1em; }
-  /* The whole word lights as one: hovering ALEX glows all of ALEX,
-     hovering MANN glows all of MANN — drop-shadow follows the word's
-     combined silhouette, so the light hugs every letter's seam at the
-     same strength instead of travelling letter to letter. This white
-     glow is also the reduced-motion fallback for the strobe below. */
-  .name .word:hover{
-    filter:drop-shadow(0 0 3px rgba(255,255,255,.95))
-           drop-shadow(0 0 22px rgba(255,255,255,.45));
-  }
   /* Gaspar Noé strobe, on hover (Dec 25, 2026): Alex asked for the
      strobe he had earlier cut to come back as a hover effect, then
      refined it the same day: each word strobes on its own —
