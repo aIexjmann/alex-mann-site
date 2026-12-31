@@ -195,7 +195,7 @@
   .name .word{
     display:flex; align-items:flex-start; position:relative;
     flex:none; min-width:0; height:.82em;
-    transition:filter .4s ease, color .15s ease;
+    transition:color .15s ease;
   }
   /* A slightly larger hit area than the glyphs: during the strobe
      below the word cycles through narrower typefaces, and without
@@ -366,10 +366,6 @@
     }
   }
   @media (hover:hover){
-    body:not(.panel-open) .name .word:hover{
-      filter:drop-shadow(0 0 3px currentColor)
-             drop-shadow(0 0 26px currentColor);
-    }
     body:not(.panel-open) .name .word:first-child:hover{
       animation:strobe-alex 1.2s steps(1,end) infinite,
                 strobe-font 1.8s steps(1,end) infinite;
@@ -932,7 +928,7 @@
       timer=setTimeout(function(){
         word.classList.remove('tap-strobe');
         document.querySelectorAll('.name .word').forEach(function(w){ w.classList.add('glow-settle'); });
-      },2000);
+      },2100);
     });
   });
   /* Click anywhere outside an open panel (and outside the bottom bar)
